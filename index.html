@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>WiFi Toolkit Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+</head>
+
+<body>
+
+<h1>📶 WiFi Toolkit Dashboard</h1>
+
+<div class="tabs">
+
+<button onclick="openTab('generator')">QR Generator</button>
+<button onclick="openTab('scanner')">QR Scanner</button>
+<button onclick="openTab('password')">Password Tool</button>
+<button onclick="openTab('signal')">Signal Analyzer</button>
+<button onclick="openTab('saved')">Saved Networks</button>
+
+</div>
+
+
+<!-- QR GENERATOR -->
+<div id="generator" class="tab">
+
+<h2>Generate WiFi QR</h2>
+
+<input id="ssid" placeholder="Network Name">
+<input id="pass" placeholder="Password">
+
+<button onclick="generateQR()">Generate</button>
+
+<div id="qrcode"></div>
+
+</div>
+
+
+<!-- QR SCANNER -->
+<div id="scanner" class="tab">
+
+<h2>Scan WiFi QR</h2>
+
+<div id="reader"></div>
+
+<p>SSID: <span id="scanSSID"></span></p>
+<p>Password: <span id="scanPASS"></span></p>
+
+</div>
+
+
+<!-- PASSWORD GENERATOR -->
+<div id="password" class="tab">
+
+<h2>WiFi Password Generator</h2>
+
+<button onclick="generatePassword()">Generate Strong Password</button>
+
+<p id="generatedPassword"></p>
+
+</div>
+
+
+<!-- SIGNAL ANALYZER -->
+<div id="signal" class="tab">
+
+<h2>Signal Strength Simulator</h2>
+
+<input type="range" id="slider" min="0" max="100" value="50">
+
+<p>Strength: <span id="strength">50</span>%</p>
+
+<div class="signalBar">
+<div id="bar"></div>
+</div>
+
+</div>
+
+
+<!-- SAVED NETWORKS -->
+<div id="saved" class="tab">
+
+<h2>Saved Networks</h2>
+
+<button onclick="saveNetwork()">Save Current Network</button>
+
+<ul id="networkList"></ul>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
